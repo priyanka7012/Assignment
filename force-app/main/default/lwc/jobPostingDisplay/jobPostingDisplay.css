@@ -1,0 +1,11 @@
+.slds-form-element
+{
+    display: flex;
+    justify-content: center;
+    padding-bottom: 1rem;
+    padding-right: 1rem;
+}
+.lg-btn
+{
+    padding-top: 1.5rem;
+}

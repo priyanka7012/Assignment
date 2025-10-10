@@ -1,0 +1,67 @@
+<!--
+  @description       : This Visualforce page Generate Resume on Candidate__c Object 
+  @author            : Priyanka Kumari
+  @group             : 
+  @last modified on  : 12-15-2024
+  @last modified by  : Priyanka Kumari
+-->
+<apex:page standardController="Candidate__c" renderAs="pdf">
+    <apex:facet name="title">Resume - {!Candidate__c.First_Name__c} {!Candidate__c.Last_Name__c}</apex:facet>
+
+    <div style="font-family: Arial, sans-serif; color: #333; width: 100%; padding: 20px; font-size: 14px;">
+
+        <!-- Header Section -->
+        <div style="text-align: center; border-bottom: 1px solid #ccc; padding-bottom: 20px;">
+            <h1 style="margin: 0; font-size: 30px; color: #1d3557;">{!Candidate__c.First_Name__c} {!Candidate__c.Last_Name__c}</h1>
+            <p style="font-size: 18px; margin: 5px 0;">
+                <strong>Title:</strong> {!Candidate__c.Title__c} <br/>
+                <strong>Email:</strong> {!Candidate__c.Email__c} <br/>
+                <strong>Phone:</strong> {!Candidate__c.Phone__c} <br/>
+                <strong>Location:</strong> {!Candidate__c.City__c}, {!Candidate__c.State_Province__c}, {!Candidate__c.Country__c}
+            </p>
+        </div>
+
+        <!-- Personal Information Section -->
+        <div style="margin-top: 30px;">
+            <h2 style="font-size: 22px; color: #1d3557;">Personal Information</h2>
+            <ul style="list-style-type: none; padding-left: 0;">
+                <li><strong>Mobile:</strong> {!Candidate__c.Mobile__c}</li>
+                <li><strong>Fax:</strong> {!Candidate__c.Fax__c}</li>
+                <li><strong>SSN:</strong> {!Candidate__c.SSN__c}</li>
+                <li><strong>US Citizen:</strong> {!IF(Candidate__c.US_Citizen__c, "Yes", "No")}</li>
+                <li><strong>Visa Required:</strong> {!IF(Candidate__c.Visa_Required__c, "Yes", "No")}</li>
+            </ul>
+        </div>
+
+        <!-- Education Section -->
+        <div style="margin-top: 30px;">
+            <h2 style="font-size: 22px; color: #1d3557;">Education</h2>
+            <p><strong>Degree:</strong> {!Candidate__c.Degree__c}</p>
+            <p><strong>Institution:</strong> {!Candidate__c.nstitution__c}</p>
+            <p><strong>University Joining Date:</strong> {!TEXT(Candidate__c.University_Joining_Date__c)}</p>
+            <p><strong>University End Date:</strong> {!TEXT(Candidate__c.University_End_Date__c)}</p>
+        </div>
+
+        <!-- Experience Section -->
+        <div style="margin-top: 30px;">
+            <h2 style="font-size: 22px; color: #1d3557;">Work Experience</h2>
+            <p><strong>Current Employer:</strong> {!Candidate__c.Current_Employer__c}</p>
+            <p><strong>Title:</strong> {!Candidate__c.Title__c}</p>
+            <p><strong>Responsibilities:</strong> {!Candidate__c.Responsibilities__c}</p>
+            <p><strong>Years of Experience:</strong> {!Candidate__c.Years_of_Experience__c}</p>
+            <p><strong>Joining Date:</strong> {!TEXT(Candidate__c.Joining_Date__c)}</p>
+        </div>
+
+        <!-- Skills and Certifications Section -->
+        <div style="margin-top: 30px;">
+            <h2 style="font-size: 22px; color: #1d3557;">Skills and Certifications</h2>
+            <p>{!Candidate__c.Skill_And_Certificate__c}</p>
+        </div>
+
+        <!-- Additional Information Section -->
+        <div style="margin-top: 30px;">
+            <h2 style="font-size: 22px; color: #1d3557;">Additional Information</h2>
+            <p><strong>Currently Employed:</strong> {!IF(Candidate__c.Currently_Employed__c, "Yes", "No")}</p>
+        </div>
+    </div>
+</apex:page>

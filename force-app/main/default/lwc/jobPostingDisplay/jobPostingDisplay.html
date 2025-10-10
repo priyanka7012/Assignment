@@ -1,0 +1,33 @@
+<!--
+  @description       : This html files of show all Job Appplication 
+  @author            : Priyanka Kumari
+  @group             : 
+  @last modified on  : 12-06-2024
+  @last modified by  : Priyanka Kumari
+-->
+<template>
+  <lightning-card>
+    <div class="slds-form-element">
+      <div class="slds-form-element__control">
+              <lightning-input type="text" 
+                               label="Enter Department" 
+                               onchange={handleDepartment} ></lightning-input>
+      </div>
+      <div class="lg-btn">
+        <lightning-button label="Search" 
+        variant="brand" 
+        onclick={handleSearch}></lightning-button>
+      </div>
+  </div> 
+    <lightning-datatable
+            key-field="id"
+            columns={columns}
+            data={values}
+            hide-checkbox-column
+            default-sort-direction={defaultSortDirection}
+            sorted-direction={sortDirection}
+            sorted-by={sortedBy}
+            onsort={onHandleSort}>
+    </lightning-datatable>
+  </lightning-card>
+</template>
