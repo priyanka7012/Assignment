@@ -5,7 +5,7 @@ public with sharing class TestBatch implements Database.Batchable<sObject> {
         this.isPosition = isPosition;
     }
 
-    public Database.QueryLocator start(Database.BatchableContext scope){
+    public Database.QueryLocator start(Database.BatchableContext scopbrae){
         String query;
         if (isPosition) {
             query = 'SELECT Id, Name FROM Account Where Name='+CustomConstants.STATUS;
